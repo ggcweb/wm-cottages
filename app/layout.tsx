@@ -20,9 +20,11 @@ const sans = Inter({
 
 export const metadata: Metadata = {
     metadataBase: new URL('https://www.wmcottage.com'),
-    title: 'White Mountain Cottages | North Conway, NH Vacation Rentals',
+    title: 'White Mountain Cottages | Cabins & Cottages in North Conway, NH',
     description:
-        'Self check-in cabins in the heart of North Conway, NH. Experience the beauty of the White Mountains — perfect for skiing, hiking, and family getaways.',
+        'Ten self check-in cabins and cottages on White Mountain Highway in North Conway, NH, each with a kitchenette and private bath. Close to the village, Cranmore and the outlets. Book direct.',
+    alternates: { canonical: '/' },
+    robots: { index: true, follow: true },
     keywords:
         'White Mountain Cottages, North Conway rentals, NH vacation rentals, self check-in North Conway, skiing accommodations, mountain cabins, North Conway cabin rentals, New Hampshire lodging',
     openGraph: {
@@ -63,12 +65,16 @@ export const viewport: Viewport = {
 const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'LodgingBusiness',
+    '@id': 'https://www.wmcottage.com/#lodging',
     name: contact.name,
     description: about,
     url: 'https://www.wmcottage.com',
     telephone: contact.phone,
     email: contact.email,
-    image: ['/booking-images/cottage-06.jpg', '/booking-images/cottage-23.jpg'],
+    image: [
+        'https://www.wmcottage.com/booking-images/cottage-06.jpg',
+        'https://www.wmcottage.com/booking-images/cottage-23.jpg',
+    ],
     address: {
         '@type': 'PostalAddress',
         streetAddress: contact.street,
@@ -77,6 +83,10 @@ const structuredData = {
         postalCode: contact.zip,
         addressCountry: 'US',
     },
+    geo: { '@type': 'GeoCoordinates', latitude: 44.0471918, longitude: -71.1241986 },
+    hasMap: contact.mapsUrl,
+    numberOfRooms: 10,
+    areaServed: ['North Conway', 'Conway', 'Mount Washington Valley', 'White Mountains'],
     checkinTime: '16:00',
     checkoutTime: '11:00',
     petsAllowed: false,
