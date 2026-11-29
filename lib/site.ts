@@ -43,8 +43,8 @@ export const nav = [
 ];
 
 export const hero = {
-    eyebrow: 'North Conway, New Hampshire',
-    title: 'Stay in the heart of',
+    eyebrow: 'Cabin rentals · North Conway, New Hampshire',
+    title: 'Cabins & cottages in the heart of',
     titleAccent: 'North Conway',
     lede: 'Experience the beauty of the White Mountains in our charming cabins, right on the main street through the village.',
     image: {
