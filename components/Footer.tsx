@@ -1,4 +1,5 @@
-import { BOOKING_URL, about, contact, nav, policies } from '@/lib/site';
+import Link from 'next/link';
+import { BOOKING_URL, about, contact, nav, pages, policies } from '@/lib/site';
 import {
     IconArrowUpRight,
     IconKey,
@@ -91,6 +92,22 @@ export default function Footer() {
                                     </a>
                                 </li>
                             ))}
+                        </ul>
+
+                        <h2 className="eyebrow mt-8 text-brass-light">Stay in the valley</h2>
+                        <ul className="mt-5 space-y-3 text-sm">
+                            {pages
+                                .filter((page) => !nav.some((item) => item.href === page.href))
+                                .map((page) => (
+                                    <li key={page.href}>
+                                        <Link
+                                            href={page.href}
+                                            className="text-birch-100/80 transition-colors hover:text-white"
+                                        >
+                                            {page.label}
+                                        </Link>
+                                    </li>
+                                ))}
                         </ul>
 
                         <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-5">

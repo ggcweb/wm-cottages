@@ -3,7 +3,7 @@ import { Fraunces, Inter } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { BOOKING_URL, about, contact } from '@/lib/site';
+import { BOOKING_URL, SITE_URL, about, cabinTypes, contact } from '@/lib/site';
 
 const display = Fraunces({
     subsets: ['latin'],
@@ -31,13 +31,14 @@ export const metadata: Metadata = {
         title: 'White Mountain Cottages | Where to Stay in North Conway, NH',
         description:
             'Self check-in cottages in the heart of North Conway, NH. A place to stay near the village, Cranmore and the outlets.',
+        url: 'https://www.wmcottage.com/',
         type: 'website',
         locale: 'en_US',
         siteName: 'White Mountain Cottages',
         images: [
             {
                 url: '/booking-images/cottage-06.jpg',
-                width: 1149,
+                width: 1134,
                 height: 900,
                 alt: 'Two of the red cabins at White Mountain Cottages, each with its own covered porch',
             },
@@ -68,7 +69,7 @@ const structuredData = {
     '@id': 'https://www.wmcottage.com/#lodging',
     name: contact.name,
     description: about,
-    url: 'https://www.wmcottage.com',
+    url: `${SITE_URL}/`,
     telephone: contact.phone,
     email: contact.email,
     image: [
@@ -86,6 +87,21 @@ const structuredData = {
     geo: { '@type': 'GeoCoordinates', latitude: 44.0471918, longitude: -71.1241986 },
     hasMap: contact.mapsUrl,
     numberOfRooms: 10,
+    // No prices live in the site itself (rates vary by date on the booking page).
+    priceRange: '$$',
+    containsPlace: cabinTypes.map((cabin) => ({
+        '@type': 'Accommodation',
+        '@id': `${SITE_URL}/cabins/#${cabin.id}`,
+        name: cabin.name,
+        description: cabin.summary,
+        url: `${SITE_URL}/cabins/#${cabin.id}`,
+        image: `${SITE_URL}${cabin.images[0].src}`,
+        occupancy: { '@type': 'QuantitativeValue', maxValue: cabin.sleeps, unitCode: 'C62' },
+        amenityFeature: ['Kitchenette', 'Private bathroom', 'Private entrance', 'Free WiFi', 'Cable TV', 'Heating'].map(
+            (name) => ({ '@type': 'LocationFeatureSpecification', name, value: true }),
+        ),
+        smokingAllowed: false,
+    })),
     areaServed: ['North Conway', 'Conway', 'Mount Washington Valley', 'White Mountains'],
     checkinTime: '16:00',
     checkoutTime: '11:00',

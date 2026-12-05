@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import { areaGuide } from '@/lib/site';
 import { attractionIcons, IconArrowUpRight } from '@/components/Icons';
@@ -18,6 +19,9 @@ export default function AreaGuide() {
                         Discover the best attractions, skiing, dining, and shopping that North
                         Conway and the White Mountains have to offer.
                     </p>
+                    <Link href="/things-to-do/" className="btn-outline mt-7">
+                        Things to do, with drive times
+                    </Link>
                 </Reveal>
 
                 <div className="mt-12 grid gap-6 lg:grid-cols-3">

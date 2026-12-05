@@ -7,6 +7,7 @@ import Gallery from '@/components/Gallery';
 import AreaGuide from '@/components/AreaGuide';
 import Policies from '@/components/Policies';
 import BookingCta from '@/components/BookingCta';
+import PageLinks from '@/components/PageLinks';
 import { cabins } from '@/lib/site';
 
 export default function Home() {
@@ -15,10 +16,11 @@ export default function Home() {
             <Hero />
             <Highlights />
             <LocationSection />
-            <StaySection stay={cabins} tone="warm" />
+            <StaySection stay={cabins} tone="warm" moreHref="/cabins/" moreLabel="Compare the four cabin types" />
             <SelfCheckIn />
             <Gallery />
             <AreaGuide />
+            <PageLinks />
             <Policies />
             <BookingCta />
         </main>

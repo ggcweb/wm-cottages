@@ -34,13 +34,46 @@ export const contact = {
         'https://www.google.com/maps/search/?api=1&query=2406+White+Mountain+Highway+North+Conway+NH+03860',
 };
 
+/** Canonical origin. Pages end in a trailing slash (next.config `trailingSlash`). */
+export const SITE_URL = 'https://www.wmcottage.com';
+
+/** Bump when page copy changes; feeds the sitemap's lastModified. */
+export const CONTENT_UPDATED = '2026-12-05';
+
+/** Absolute links so the menu works from every page, not just the homepage. */
 export const nav = [
-    { label: 'The Cabins', href: '#cabins' },
-    { label: 'Self Check-In', href: '#check-in' },
-    { label: 'Gallery', href: '#gallery' },
-    { label: 'The Area', href: '#area' },
-    { label: 'Policies', href: '#policies' },
+    { label: 'The Cabins', href: '/cabins/' },
+    { label: 'Self Check-In', href: '/#check-in' },
+    { label: 'Things to Do', href: '/things-to-do/' },
+    { label: 'Gallery', href: '/#gallery' },
+    { label: 'Policies', href: '/#policies' },
 ];
+
+/** The standalone pages, in the order they're linked from the homepage and footer. */
+export const pages = [
+    {
+        href: '/cabins/',
+        label: 'The Cabins',
+        blurb: 'Queen, King, Family and Twin Family cabins: who each one suits and what every cabin has.',
+    },
+    {
+        href: '/north-conway-cabin-rentals/',
+        label: 'North Conway Cabin Rentals',
+        blurb: 'Ten self check-in cabins on White Mountain Highway, a short walk from the village.',
+    },
+    {
+        href: '/conway-nh-cottages/',
+        label: 'Cottages in Conway, NH',
+        blurb: 'Staying in the town of Conway: where we are, and how far it is to everything.',
+    },
+    {
+        href: '/things-to-do/',
+        label: 'Things to Do Nearby',
+        blurb: 'Cranmore, Story Land, the outlets, Echo Lake, the Kancamagus and more, with drive times.',
+    },
+] as const;
+
+export type PagePath = (typeof pages)[number]['href'];
 
 export const hero = {
     eyebrow: 'Lodging · North Conway, New Hampshire',
@@ -185,12 +218,122 @@ export const cabins: Stay = {
 };
 
 /**
+ * The four cabin types as they're sold on the booking page. Occupancy comes
+ * from there; bed layouts and which cabins are two-bedroom are deliberately
+ * not mapped to a type, because that isn't confirmed. The photos are from
+ * around the property, not of one specific type.
+ */
+export interface CabinType {
+    id: string;
+    name: string;
+    sleeps: number;
+    summary: string;
+    body: string[];
+    images: Array<{ src: string; alt: string }>;
+}
+
+export const cabinTypes: CabinType[] = [
+    {
+        id: 'queen-cabin',
+        name: 'Queen Cabin',
+        sleeps: 2,
+        summary: 'A cabin for two, with its own porch and front door.',
+        body: [
+            'The Queen Cabin sleeps up to two and suits couples, solo travellers and anyone who wants a quiet base for a few nights of skiing, hiking or shopping. You get a kitchenette for morning coffee and simple meals, a private bathroom, free Wi-Fi, cable TV and heat.',
+            'Like every cabin here it has a private entrance and a porch, with parking a few steps away, so there are no shared hallways and no lobby between the car and your bed.',
+        ],
+        images: [
+            {
+                src: '/booking-images/cottage-21.jpg',
+                alt: 'Cabin two in red clapboard with a white porch and hostas in bloom',
+            },
+            {
+                src: '/booking-images/cottage-02.jpg',
+                alt: 'Bedroom with a gas stove, writing desk and pine-panelled walls',
+            },
+        ],
+    },
+    {
+        id: 'king-cabin',
+        name: 'King Cabin',
+        sleeps: 2,
+        summary: 'Also for two: the same private set-up, a different cabin.',
+        body: [
+            'The King Cabin also sleeps up to two. It is a comfortable choice for a weekend away or a longer stay, with the same kitchenette, private bathroom, Wi-Fi, cable TV and heat as the rest of the property.',
+            'Arrive after the lifts close or after dinner in the village: check-in opens at 4:00 PM and you let yourself in, so there is no rush to beat a front desk.',
+        ],
+        images: [
+            {
+                src: '/booking-images/cottage-23.jpg',
+                alt: 'Cabin eight with window boxes and a white painted porch',
+            },
+            {
+                src: '/booking-images/cottage-07.jpg',
+                alt: 'Bed beside a lit gas stove in a pine-panelled cabin',
+            },
+        ],
+    },
+    {
+        id: 'family-cabin',
+        name: 'Family Cabin',
+        sleeps: 4,
+        summary: 'Room for up to four: a family, or two couples travelling together.',
+        body: [
+            'The Family Cabin sleeps up to four. It works well for parents with children, or for friends who would rather share one cabin than split up. There is a kitchenette, so breakfasts and packed lunches don’t mean a restaurant every time, plus a private bathroom, Wi-Fi, cable TV and heat.',
+            'Families like being able to park at the door, unload ski bags or a stroller straight onto the porch, and head out again without walking through a building.',
+        ],
+        images: [
+            {
+                src: '/booking-images/cottage-06.jpg',
+                alt: 'Two red cabins side by side, each with its own covered porch',
+            },
+            {
+                src: '/booking-images/cottage-16.jpg',
+                alt: 'Screened porch dining table set for four',
+            },
+        ],
+    },
+    {
+        id: 'twin-family-cabin',
+        name: 'Twin Family Cabin',
+        sleeps: 4,
+        summary: 'Another option for four guests, often booked alongside other cabins by groups.',
+        body: [
+            'The Twin Family Cabin also sleeps up to four, with the same kitchenette, private bathroom, Wi-Fi, cable TV and heat. It is a good fit for a small family or a group of friends heading up for a ski weekend or a foliage trip.',
+            'Bigger groups often book several cabins at once, so everyone has their own space and their own door but stays on the same property.',
+        ],
+        images: [
+            {
+                src: '/booking-images/cottage-22.jpg',
+                alt: 'Cabin seven with a screened porch and a chair out front',
+            },
+            {
+                src: '/booking-images/cottage-14.jpg',
+                alt: 'Cabin kitchenette with a microwave, sink, coffee maker and TV',
+            },
+        ],
+    },
+];
+
+/** What every cabin has, whatever the type. */
+export const everyCabin = [
+    'Kitchenette',
+    'Private bathroom',
+    'Private entrance and porch',
+    'Free WiFi',
+    'Cable TV',
+    'Heating',
+    'Parking a few steps from the door',
+    'Self check-in from 4:00 PM',
+];
+
+/**
  * The House is not available to rent at the moment, so nothing on the site
  * renders it. Its content is kept here rather than deleted so it can be put
  * back in three steps:
  *
  *   1. render `<StaySection stay={house} reverse tone="light" />` in app/page.tsx
- *   2. add `{ label: 'The House', href: '#house' }` back to `nav` above
+ *   2. add `{ label: 'The House', href: '/#house' }` back to `nav` above
  *   3. put the house back into `hero.lede`, `hero.stats`, `about` and the
  *      "Room for everyone" highlight, and into the metadata in app/layout.tsx
  */
