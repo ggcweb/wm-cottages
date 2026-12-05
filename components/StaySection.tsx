@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useState } from 'react';
 import Reveal from '@/components/Reveal';
 import { BOOKING_URL, type Stay } from '@/lib/site';
@@ -11,9 +12,18 @@ interface StaySectionProps {
     /** Flips the image to the right so consecutive sections alternate. */
     reverse?: boolean;
     tone?: 'light' | 'warm';
+    /** Optional link to a page with more detail. */
+    moreHref?: string;
+    moreLabel?: string;
 }
 
-export default function StaySection({ stay, reverse = false, tone = 'light' }: StaySectionProps) {
+export default function StaySection({
+    stay,
+    reverse = false,
+    tone = 'light',
+    moreHref,
+    moreLabel,
+}: StaySectionProps) {
     const [active, setActive] = useState(0);
     const current = stay.images[active];
 
@@ -143,6 +153,11 @@ export default function StaySection({ stay, reverse = false, tone = 'light' }: S
                                 Book Your Stay
                                 <IconArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                             </a>
+                            {moreHref && moreLabel && (
+                                <Link href={moreHref} className="btn-outline mt-3 sm:ml-3 sm:mt-9">
+                                    {moreLabel}
+                                </Link>
+                            )}
                         </Reveal>
                     </div>
                 </div>

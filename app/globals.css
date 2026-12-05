@@ -141,3 +141,22 @@
     transform: none;
   }
 }
+
+/* Long-form copy on the standalone pages. */
+@layer components {
+  .prose-copy {
+    @apply max-w-prose space-y-5 text-base leading-relaxed text-ink-soft md:text-lg;
+  }
+
+  .prose-copy a {
+    @apply font-medium text-barn underline decoration-barn/30 underline-offset-4 transition-colors hover:decoration-barn;
+  }
+
+  .prose-copy ul {
+    @apply list-disc space-y-2 pl-5;
+  }
+
+  .prose-copy h3 {
+    @apply pt-2 text-xl text-ink md:text-2xl;
+  }
+}

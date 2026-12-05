@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    // Pages live at /cabins/, /things-to-do/ etc.; canonicals and the sitemap use the same form.
+    trailingSlash: true,
     images: {
         formats: ['image/avif', 'image/webp'],
         deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
