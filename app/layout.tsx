@@ -20,17 +20,17 @@ const sans = Inter({
 
 export const metadata: Metadata = {
     metadataBase: new URL('https://www.wmcottage.com'),
-    title: 'White Mountain Cottages | Cabins & Cottages in North Conway, NH',
+    title: 'White Mountain Cottages | Where to Stay in North Conway, NH',
     description:
-        'Ten self check-in cabins and cottages on White Mountain Highway in North Conway, NH, each with a kitchenette and private bath. Close to the village, Cranmore and the outlets. Book direct.',
+        'A place to stay in North Conway, NH: ten self check-in cottages with kitchenettes and private baths on White Mountain Highway, near the village and Conway.',
     alternates: { canonical: '/' },
     robots: { index: true, follow: true },
     keywords:
-        'White Mountain Cottages, North Conway rentals, NH vacation rentals, self check-in North Conway, skiing accommodations, mountain cabins, North Conway cabin rentals, New Hampshire lodging',
+        'White Mountain Cottages, hotels in North Conway, where to stay North Conway, place to stay Conway NH, North Conway rentals, NH vacation rentals, self check-in North Conway, skiing accommodations, mountain cabins, North Conway cabin rentals, New Hampshire lodging',
     openGraph: {
-        title: 'White Mountain Cottages | North Conway, NH',
+        title: 'White Mountain Cottages | Where to Stay in North Conway, NH',
         description:
-            'Cozy self check-in cabins in the heart of North Conway. Your perfect White Mountains getaway.',
+            'Self check-in cottages in the heart of North Conway, NH. A place to stay near the village, Cranmore and the outlets.',
         type: 'website',
         locale: 'en_US',
         siteName: 'White Mountain Cottages',
