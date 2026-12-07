@@ -85,7 +85,13 @@ const structuredData = {
         addressCountry: 'US',
     },
     geo: { '@type': 'GeoCoordinates', latitude: 44.0471918, longitude: -71.1241986 },
-    hasMap: contact.mapsUrl,
+    hasMap: 'https://www.google.com/maps?cid=7271288337330945284',
+    sameAs: [
+        'https://www.tripadvisor.com/Hotel_Review-g46186-d28664726-Reviews-White_Mountain_Cottages-North_Conway_Conway_New_Hampshire.html',
+        'https://www.booking.com/hotel/us/white-mountain-cottages.html',
+        'https://www.expedia.com/North-Conway-Hotels-White-Mountain-Cottages.h109029111.Hotel-Information',
+        'https://www.hotels.com/ho3489931552',
+    ],
     numberOfRooms: 10,
     // No prices live in the site itself (rates vary by date on the booking page).
     priceRange: '$$',
