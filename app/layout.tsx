@@ -54,6 +54,9 @@ export const metadata: Metadata = {
     icons: {
         icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
     },
+    verification: {
+        google: 'cbV5YTVPP_jYSL3QfzItBxOq6cqKmObx8HvZ5PcMPek',
+    },
 };
 
 export const viewport: Viewport = {
