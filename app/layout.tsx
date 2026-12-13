@@ -133,6 +133,67 @@ const structuredData = {
     },
 };
 
+/**
+ * Real, on-page FAQ content only — every answer below is drawn straight from
+ * the copy already shown in the Self Check-In and Policies sections
+ * (lib/site.ts `checkIn` and `policies`), nothing invented for the schema.
+ */
+const faqStructuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${SITE_URL}/#faq`,
+    mainEntity: [
+        {
+            '@type': 'Question',
+            name: 'What time is check-in at White Mountain Cottages?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Check-in is self check-in from 4:00 PM, every stay. There is no front desk to wait on — your arrival details come through before you arrive, so you let yourself in whenever you actually get there.',
+            },
+        },
+        {
+            '@type': 'Question',
+            name: 'What time is check-out?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Check-out is by 11:00 AM. Just pull the door shut behind you.',
+            },
+        },
+        {
+            '@type': 'Question',
+            name: 'Is there a front desk or lobby?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'No. Every cabin has its own private entrance and porch, and check-in is self-service, so there is no front desk or lobby to go through.',
+            },
+        },
+        {
+            '@type': 'Question',
+            name: 'Is there a minimum age to book?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. Guests must be at least 21 years of age to make a reservation and to check in.',
+            },
+        },
+        {
+            '@type': 'Question',
+            name: 'Can I smoke inside the cabins?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'No, smoking is not allowed inside any of the cabins.',
+            },
+        },
+        {
+            '@type': 'Question',
+            name: 'Do the cabins have a kitchen?',
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Each of the ten cabins has a kitchenette and a private bathroom. Three cabins have two bedrooms and the rest are one-room cabins.',
+            },
+        },
+    ],
+};
+
 export default function RootLayout({
     children,
 }: Readonly<{
@@ -155,6 +216,10 @@ export default function RootLayout({
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+                />
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
                 />
             </body>
         </html>
