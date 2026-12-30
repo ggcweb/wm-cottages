@@ -11,9 +11,9 @@ const path = '/conway-nh-cottages/';
 
 export const metadata = pageMetadata({
     path,
-    title: 'Conway NH Cottages with Kitchenettes | White Mountain Cottages',
+    title: 'North Conway Cottage Rentals | White Mountain Cottages',
     description:
-        'Cottages in the town of Conway, NH: ten self check-in cabins in North Conway village with kitchenettes, private baths and porches. Book direct.',
+        'North Conway cottage rentals in the town of Conway, NH: ten self check-in cabins in North Conway village with kitchenettes, private baths and porches. Book direct.',
     image: {
         src: '/booking-images/cottage-21.jpg',
         width: 1200,
@@ -27,8 +27,8 @@ export default function ConwayNhCottagesPage() {
         <main>
             <PageHero
                 eyebrow="Cottages · Conway, New Hampshire"
-                title="Cottages in Conway, NH"
-                lede="White Mountain Cottages is in North Conway, a village within the town of Conway: ten cabins with kitchenettes, private bathrooms and self check-in."
+                title="North Conway Cottage Rentals"
+                lede="White Mountain Cottages is in North Conway, a village within the town of Conway: ten cottage rentals with kitchenettes, private bathrooms and self check-in."
                 image={{
                     src: '/booking-images/cottage-21.jpg',
                     alt: 'Cabin two in red clapboard with a white porch and hostas in bloom',
@@ -41,16 +41,16 @@ export default function ConwayNhCottagesPage() {
 
             <ProseSection eyebrow="Conway or North Conway?" title="Two names, one town">
                 <p>
-                    If you’re searching for a place to stay in Conway, NH, it helps to know how the area
-                    is laid out. Conway is the town; North Conway and Conway village are two of the
-                    villages inside it, a few miles apart along Route 16. North Conway is where most of the
-                    shops, restaurants and the outlets are, with Cranmore ski area on the edge of the
-                    village. Conway village, to the south, is where the Kancamagus Highway begins.
+                    Searching for North Conway cottage rentals or a place to stay in Conway, NH? It helps to
+                    know how the area is laid out. Conway is the town; North Conway and Conway village are
+                    two of the villages inside it, a few miles apart along Route 16. North Conway is where
+                    most of the shops, restaurants and the outlets are, with Cranmore ski area on the edge of
+                    the village. Conway village, to the south, is where the Kancamagus Highway begins.
                 </p>
                 <p>
-                    Our cottages are at {contact.street} in North Conway, so you’re in the town of Conway
-                    and about ten minutes’ drive from Conway village, but within walking distance of the
-                    North Conway village shops and restaurants.
+                    Our cottage rentals are at {contact.street} in North Conway, so you’re in the town of
+                    Conway and about ten minutes’ drive from Conway village, but within walking distance of
+                    the North Conway village shops and restaurants.
                 </p>
             </ProseSection>
 
