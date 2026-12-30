@@ -63,8 +63,8 @@ export const pages = [
     },
     {
         href: '/conway-nh-cottages/',
-        label: 'Cottages in Conway, NH',
-        blurb: 'Staying in the town of Conway: where we are, and how far it is to everything.',
+        label: 'North Conway Cottage Rentals',
+        blurb: 'Cottage rentals in the town of Conway: where we are, and how far it is to everything.',
     },
     {
         href: '/things-to-do/',
